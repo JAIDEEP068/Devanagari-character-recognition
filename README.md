@@ -37,7 +37,7 @@ devanagari-character-recognition/
 ## Setup
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/JAIDEEP068/Devanagari-character-recognition
 cd devanagari-character-recognition
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -78,7 +78,7 @@ python train.py --epochs 25 --no-augment
 python evaluate.py                  # evaluate the CNN on the held-out test set
 python evaluate.py --baseline       # evaluate the baseline
 
-streamlit run app/streamlit_app.py  # draw a character, get live predictions
+streamlit run app/streamlit_app.py  # draw a character, get live predictions (run train.py first)
 ```
 
 `evaluate.py` writes `reports/classification_report.json` and the figures in `reports/figures/` (confusion matrix heatmap, training curves, a grid of misclassified examples), and prints test accuracy / macro-F1 / weighted-F1 to stdout.
@@ -99,22 +99,34 @@ The dense baseline (no convolutions) is included specifically to demonstrate, qu
 
 ## Results
 
-Not pre-filled — this environment has no access to the dataset, so nothing here has actually been trained. Run `train.py` then `evaluate.py` yourself and drop the real numbers in:
-
 | Metric | CNN | Dense Baseline |
 |---|---|---|
-| Test Accuracy | — | — |
-| Macro F1 | — | — |
-| Weighted F1 | — | — |
+| Test Accuracy | 0.9935 | 0.9292 |
+| Macro F1 | 0.9935 | 0.9291 |
+| Weighted F1 | 0.9935 | 0.9291 |
 
-Also pull in for the write-up / CV:
-- `reports/figures/confusion_matrix.png` — look for confusions between visually similar consonants (e.g. ट/ठ, द/ध, similarly-stroked pairs)
-- `reports/figures/misclassified.png` — a sample of actual errors
-- `reports/figures/training_curves.png` — train vs. val curves for over/underfitting diagnosis
+CNN confusion matrix:
 
-## Benchmark context
+![CNN confusion matrix](docs/images/confusion_matrix.png)
 
-For sanity-checking your own numbers against prior published work on this exact dataset (not this project's results): the original dataset paper (Acharya, Pant & Gyawali, SKIMA 2015) reports ~98.5% test accuracy with a CNN + dropout; deeper architectures in later work (e.g. an 85-layer ResNet) have reported up to ~99.7%. A 2-3 block CNN like this one landing a couple of points below that range would be expected and reasonable, not a red flag.
+CNN training curves:
+
+![CNN training curves](docs/images/training_curves.png)
+
+Most confused class pairs (true → predicted, from CNN predictions on the test set):
+
+| True class | Predicted as | Confusions |
+|---|---|---|
+| character_19_dha | character_4_gha | 5 |
+| character_35_tra | character_23_ba | 3 |
+| character_23_ba | character_29_waw | 3 |
+| character_21_pa | character_31_petchiryakha | 3 |
+| character_17_tha | character_4_gha | 3 |
+| character_7_chha | character_33_ha | 2 |
+| character_3_ga | character_15_adna | 2 |
+| character_36_gya | character_34_chhya | 2 |
+| character_35_tra | character_16_tabala | 2 |
+| character_29_waw | character_18_da | 2 |
 
 ## Limitations / Future Work
 

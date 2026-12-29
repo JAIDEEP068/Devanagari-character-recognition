@@ -35,6 +35,8 @@ def preprocess(rgba):
     g = cv2.copyMakeBorder(g, top, s-h-top, left, s-w-left, cv2.BORDER_CONSTANT, value=0)
     g = cv2.resize(g, (28, 28), interpolation=cv2.INTER_AREA)
     g = np.pad(g, 2)
+    if config.INVERT_DEMO_INPUT:
+        g = 255 - g
     return (g.astype("float32") / 255.0).reshape(1, 32, 32, 1)
 
 

@@ -27,3 +27,5 @@ env/
 *.log
 
 tests/_smoke_artifacts/
+
+.kilo/

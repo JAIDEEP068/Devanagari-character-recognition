@@ -13,10 +13,11 @@ def prepare(ds, augment: bool = False):
     ds = ds.map(
         lambda x, y: (normalization_layer(x), y),
         num_parallel_calls=tf.data.AUTOTUNE,
-    )
+    ).cache()
     if augment:
+        ds = ds.shuffle(1000)
         ds = ds.map(
             lambda x, y: (augmentation_layer(x, training=True), y),
             num_parallel_calls=tf.data.AUTOTUNE,
         )
-    return ds.cache().prefetch(tf.data.AUTOTUNE)
+    return ds.prefetch(tf.data.AUTOTUNE)
