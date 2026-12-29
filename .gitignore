@@ -25,3 +25,5 @@ env/
 
 *.zip
 *.log
+
+tests/_smoke_artifacts/
