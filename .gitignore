@@ -29,4 +29,3 @@ env/
 tests/_smoke_artifacts/
 
 .kilo/
-.kilo/agents/

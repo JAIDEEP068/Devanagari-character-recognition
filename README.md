@@ -105,6 +105,8 @@ The dense baseline (no convolutions) is included specifically to demonstrate, qu
 | Macro F1 | 0.9935 | 0.9291 |
 | Weighted F1 | 0.9935 | 0.9291 |
 
+Test accuracy is measured on DHCD test-set images, not on drawings made in the demo.
+
 CNN confusion matrix:
 
 ![CNN confusion matrix](docs/images/confusion_matrix.png)
@@ -117,23 +119,26 @@ Most confused class pairs (true → predicted, from CNN predictions on the test 
 
 | True class | Predicted as | Confusions |
 |---|---|---|
-| character_19_dha | character_4_gha | 5 |
-| character_35_tra | character_23_ba | 3 |
-| character_23_ba | character_29_waw | 3 |
-| character_21_pa | character_31_petchiryakha | 3 |
-| character_17_tha | character_4_gha | 3 |
-| character_7_chha | character_33_ha | 2 |
-| character_3_ga | character_15_adna | 2 |
-| character_36_gya | character_34_chhya | 2 |
-| character_35_tra | character_16_tabala | 2 |
-| character_29_waw | character_18_da | 2 |
+| character_19_dha ध | character_4_gha घ | 5 |
+| character_35_tra त्र | character_23_ba ब | 3 |
+| character_23_ba ब | character_29_waw व | 3 |
+| character_21_pa प | character_31_petchiryakha क्ष | 3 |
+| character_17_tha थ | character_4_gha घ | 3 |
+| character_7_chha छ | character_33_ha ह | 2 |
+| character_3_ga ग | character_15_adna ण | 2 |
+| character_36_gya ज्ञ | character_34_chhya क्ष | 2 |
+| character_35_tra त्र | character_16_tabala त | 2 |
+| character_29_waw व | character_18_da द | 2 |
+
+## Demo
+
+![Live drawing demo](docs/images/demo.png)
 
 ## Limitations / Future Work
 
 - No test-time augmentation or ensembling.
-- The `INVERT_DEMO_INPUT` flag in `src/config.py` may need flipping depending on the pixel polarity (ink-on-light vs. light-on-dark) of your specific dataset copy — check a few samples in `data/raw` before relying on the live demo.
+- The most frequent confusion is ध predicted as घ (5 test images), followed by त्र predicted as ब (3). These are observed errors on the DHCD test set; no cause is asserted.
 - Matplotlib's default font can't render Devanagari glyphs, so figure titles in `scripts/explore_data.py` use plain transliteration; the Streamlit demo shows the actual glyph since browsers handle Unicode fallback fonts properly.
-- Conjunct consonants (क्ष, त्र, ज्ञ) and visually similar pairs are the likely error concentration; a hierarchical or attention-based head could target these specifically.
 - Could extend to full-word segmentation + recognition rather than isolated characters.
 
 ## Citation

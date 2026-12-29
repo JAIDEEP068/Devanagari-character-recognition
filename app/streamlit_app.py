@@ -43,23 +43,17 @@ def preprocess(rgba):
 st.title("Devanagari Handwritten Character Recognition")
 st.caption("Draw a Devanagari consonant or digit, then click Predict.")
 
-col1, col2 = st.columns([2, 1])
-
-with col1:
-    canvas_result = st_canvas(
-        fill_color="white",
-        stroke_width=14,
-        stroke_color="white",
-        background_color="black",
-        width=280,
-        height=280,
-        drawing_mode="freedraw",
-        key="canvas",
-        return_image_data=True,
-    )
-
-with col2:
-    st.write("If predictions look wrong for clearly drawn characters, set `INVERT_DEMO_INPUT = True` in `src/config.py` to match your training data's pixel polarity.")
+canvas_result = st_canvas(
+    fill_color="white",
+    stroke_width=14,
+    stroke_color="white",
+    background_color="black",
+    width=280,
+    height=280,
+    drawing_mode="freedraw",
+    key="canvas",
+    return_image_data=True,
+)
 
 if st.button("Predict", type="primary"):
     if canvas_result.image_data is None or not canvas_result.image_data.any():
